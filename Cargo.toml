@@ -1,0 +1,18 @@
+[package]
+name = "autotouch"
+version = "0.1.0"
+edition = "2021"
+description = "Official Rust SDK for the Autotouch AI REST API — manage leads, companies, contact channels, and account authentication."
+license = "MIT"
+readme = "README.md"
+homepage = "https://www.autotouch.ai"
+documentation = "https://www.autotouch.ai/docs/api/quickstart"
+repository = "https://github.com/Autotouch-AI/autotouch-rust"
+keywords = ["autotouch", "sales", "crm", "outbound", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = [".github/"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
