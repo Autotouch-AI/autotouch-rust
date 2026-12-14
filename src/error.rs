@@ -43,10 +43,9 @@ impl Error {
     pub fn status(&self) -> Option<u16> {
         match self {
             Self::Auth { status, .. } | Self::Api { status, .. } => Some(*status),
-            Self::Config(_)
-            | Self::Validation(_)
-            | Self::Transport(_)
-            | Self::Serialization(_) => None,
+            Self::Config(_) | Self::Validation(_) | Self::Transport(_) | Self::Serialization(_) => {
+                None
+            }
         }
     }
 

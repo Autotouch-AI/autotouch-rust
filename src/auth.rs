@@ -54,6 +54,7 @@ impl<'a> AuthClient<'a> {
 
     /// Verifies the configured API key and returns granted scopes via `GET /auth/check`.
     pub fn check(&self) -> Result<AuthCheckResponse> {
-        self.client.request::<AuthCheckResponse, ()>("GET", "/auth/check", None)
+        self.client
+            .request::<AuthCheckResponse, ()>("GET", "/auth/check", None)
     }
 }

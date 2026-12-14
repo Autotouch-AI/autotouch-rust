@@ -508,7 +508,8 @@ impl<'a> CompaniesClient<'a> {
             columns: request.columns.as_deref(),
             extra: &request.extra,
         };
-        self.client.request("POST", "/companies/query", Some(&payload))
+        self.client
+            .request("POST", "/companies/query", Some(&payload))
     }
 
     /// Deletes one or more companies by ID via `POST /companies/delete`.
@@ -519,6 +520,7 @@ impl<'a> CompaniesClient<'a> {
     {
         let ids = normalize_ids(company_ids, "company_ids")?;
         let payload = BulkDeletePayload::from_ids(ids);
-        self.client.request("POST", "/companies/delete", Some(&payload))
+        self.client
+            .request("POST", "/companies/delete", Some(&payload))
     }
 }

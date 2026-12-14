@@ -113,14 +113,18 @@ impl ClientBuilder {
         };
         let base_url = raw_base_url.trim().trim_end_matches('/').to_string();
         if base_url.is_empty() {
-            return Err(Error::Config("base_url must be a non-empty URL".to_string()));
+            return Err(Error::Config(
+                "base_url must be a non-empty URL".to_string(),
+            ));
         }
 
         let timeout = self
             .timeout
             .unwrap_or_else(|| Duration::from_secs(DEFAULT_TIMEOUT_SECS));
         if timeout.is_zero() {
-            return Err(Error::Config("timeout must be greater than zero".to_string()));
+            return Err(Error::Config(
+                "timeout must be greater than zero".to_string(),
+            ));
         }
 
         let user_agent = self
@@ -271,7 +275,9 @@ pub(crate) fn encode_path_segment(segment: &str) -> String {
 pub(crate) fn normalize_id(value: &str, label: &str) -> Result<String> {
     let cleaned = value.trim();
     if cleaned.is_empty() {
-        return Err(Error::Validation(format!("{label} must be a non-empty string")));
+        return Err(Error::Validation(format!(
+            "{label} must be a non-empty string"
+        )));
     }
     Ok(cleaned.to_string())
 }

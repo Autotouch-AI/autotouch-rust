@@ -394,7 +394,10 @@ fn companies_crud_and_query() {
     assert_eq!(page.companies.len(), 1);
     assert_eq!(page.total_count, Some(1));
 
-    let deleted = client.companies().delete(["comp_1"]).expect("delete company");
+    let deleted = client
+        .companies()
+        .delete(["comp_1"])
+        .expect("delete company");
     assert_eq!(deleted.success, Some(true));
 
     let requests = handle.join().expect("server thread");
